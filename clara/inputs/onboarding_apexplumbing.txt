@@ -1,0 +1,5 @@
+Clara Rep: Welcome to your onboarding! Let's get Apex Plumbing's final details.
+Owner: Our hours are 7am to 4pm Pacific Time Monday to Friday. Our on call number for those pipe burst emergencies is 555-0199.
+Clara Rep: Got it. What if the on-call plumber doesn't pick up within 45 seconds?
+Owner: Tell the customer we couldn't reach the plumber but they have been paged and will call back in 10 minutes. Also, add water heater floods to our emergency list. 
+Clara Rep: Done. We'll update the v2 agent.

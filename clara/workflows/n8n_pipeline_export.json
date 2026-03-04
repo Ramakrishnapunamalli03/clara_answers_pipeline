@@ -1,0 +1,70 @@
+{
+  "name": "Clara Answers - Call Automation Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "1",
+      "name": "Trigger (Manual)",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python scripts/pipeline.py --mode demo --id benselectric --input inputs/demo_benselectric.txt"
+      },
+      "id": "2",
+      "name": "Process Demo Call",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        450,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "command": "python scripts/pipeline.py --mode onboarding --id benselectric --input inputs/onboarding_benselectric.txt"
+      },
+      "id": "3",
+      "name": "Process Onboarding Call",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        650,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Trigger (Manual)": {
+      "main": [
+        [
+          {
+            "node": "Process Demo Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Process Demo Call": {
+      "main": [
+        [
+          {
+            "node": "Process Onboarding Call",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "f0d04b90-8ed4-40fc-80fa-6e659b9a67e1",
+  "id": "clara-answers-pipeline-001"
+}

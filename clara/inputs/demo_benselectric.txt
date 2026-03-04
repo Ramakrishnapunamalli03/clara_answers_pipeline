@@ -1,0 +1,9 @@
+Ben Penoyer: Hi, this is Ben with Ben's Electric Solutions.
+Clara Rep: Hi Ben, I'm calling to show you a demo of Clara Answers, our voice AI agent. Can you tell me a little about your business and how you handle calls today?
+Ben Penoyer: We're an electrical contractor based in Calgary. Right now we just have our office manager taking calls, but after hours we miss a lot of them. I'm looking for something that can handle our dispatching 24/7.
+Clara Rep: Got it. What kind of calls do you usually get?
+Ben Penoyer: The usual stuff, people needing lighting fixed, panel upgrades, and sometimes emergencies like power outages or sparking panels.
+Clara Rep: For emergencies, what's your current routing?
+Ben Penoyer: I want the AI to figure out if it's a real emergency. If it is, they need to be transferred to our on-call tech right away. Otherwise, just collect their info so we can call them back in the morning.
+Clara Rep: Great, we can set Clara up to do exactly that. We'll capture their name, number, and the issue. Is there anything else Clara should know?
+Ben Penoyer: Not that I can think of right now. This sounds like it could really help.

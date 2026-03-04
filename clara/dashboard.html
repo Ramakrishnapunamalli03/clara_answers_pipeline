@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clara Answers - Diff Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .file-inputs {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+        }
+        .diff-container {
+            display: flex;
+            gap: 20px;
+        }
+        .panel {
+            flex: 1;
+            background: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        .panel h2 {
+            margin-top: 0;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        .highlight-add {
+            background-color: #e6ffed;
+            color: #22863a;
+            font-weight: bold;
+        }
+        .highlight-remove {
+            background-color: #ffeef0;
+            color: #cb2431;
+            text-decoration: line-through;
+        }
+        .highlight-change {
+            background-color: #fffbdd;
+            color: #b08800;
+        }
+        .table-view {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .table-view th, .table-view td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .table-view th {
+            background-color: #2c3e50;
+            color: white;
+            width: 20%;
+        }
+        .table-view tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Clara Answers - Version Diff Dashboard</h1>
+    <p style="text-align:center;">Select your v1 and v2 <code>account_memo.json</code> files below to see a visual diff of the changes made during onboarding.</p>
+    
+    <div class="file-inputs">
+        <div>
+            <label><strong>Load v1 (Demo):</strong></label><br>
+            <input type="file" id="fileV1" accept=".json">
+        </div>
+        <div>
+            <label><strong>Load v2 (Onboarding):</strong></label><br>
+            <input type="file" id="fileV2" accept=".json">
+        </div>
+    </div>
+
+    <div id="diffOutput" style="display:none;">
+        <table class="table-view" id="diffTable">
+            <thead>
+                <tr>
+                    <th>Field</th>
+                    <th>v1 (Demo Assumptions)</th>
+                    <th>v2 (Onboarding Updates)</th>
+                </tr>
+            </thead>
+            <tbody id="diffBody">
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    let dataV1 = null;
+    let dataV2 = null;
+
+    document.getElementById('fileV1').addEventListener('change', function(e) {
+        let file = e.target.files[0];
+        let reader = new FileReader();
+        reader.onload = function(e) {
+            dataV1 = JSON.parse(e.target.result);
+            renderDiff();
+        };
+        reader.readAsText(file);
+    });
+
+    document.getElementById('fileV2').addEventListener('change', function(e) {
+        let file = e.target.files[0];
+        let reader = new FileReader();
+        reader.onload = function(e) {
+            dataV2 = JSON.parse(e.target.result);
+            renderDiff();
+        };
+        reader.readAsText(file);
+    });
+
+    function formatValue(val) {
+        if (val === null || val === undefined) return '<em>None</em>';
+        if (typeof val === 'object') return JSON.stringify(val, null, 2);
+        return val.toString();
+    }
+
+    function renderDiff() {
+        if (!dataV1 || !dataV2) return;
+        
+        document.getElementById('diffOutput').style.display = 'block';
+        const tbody = document.getElementById('diffBody');
+        tbody.innerHTML = '';
+        
+        const allKeys = new Set([...Object.keys(dataV1), ...Object.keys(dataV2)]);
+        
+        allKeys.forEach(key => {
+            const val1 = dataV1[key];
+            const val2 = dataV2[key];
+            const str1 = formatValue(val1);
+            const str2 = formatValue(val2);
+            
+            const tr = document.createElement('tr');
+            
+            const tdKey = document.createElement('td');
+            tdKey.textContent = key;
+            tdKey.style.fontWeight = 'bold';
+            
+            const td1 = document.createElement('td');
+            const td2 = document.createElement('td');
+            
+            if (str1 !== str2) {
+                td1.innerHTML = `<span class="highlight-remove">${str1}</span>`;
+                td2.innerHTML = `<span class="highlight-add">${str2}</span>`;
+                tr.classList.add('highlight-change');
+            } else {
+                td1.textContent = str1;
+                td2.textContent = str2;
+            }
+            
+            tr.appendChild(tdKey);
+            tr.appendChild(td1);
+            tr.appendChild(td2);
+            tbody.appendChild(tr);
+        });
+    }
+</script>
+
+</body>
+</html>

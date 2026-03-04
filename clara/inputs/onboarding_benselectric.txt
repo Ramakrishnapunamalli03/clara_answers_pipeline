@@ -1,0 +1,9 @@
+Clara Rep: Hi Ben, welcome to the onboarding call! We're going to finalize your Clara agent setup. Can you confirm your business hours and timezone?
+Ben Penoyer: Hey. We are open Monday to Friday, 8:00 AM to 5:00 PM. We're on Mountain Time in Calgary.
+Clara Rep: Thanks. You mentioned emergencies earlier, like sparking panels. Are there any other specific emergencies?
+Ben Penoyer: Yes, sparking panels, completely lost power to the house, and any electrical fires. But if it's an actual fire, Clara should tell them to hang up and call 911 immediately. For the others, transfer to our on-call number.
+Clara Rep: Got it. And what's that on-call number, and what should Clara do if the transfer fails?
+Ben Penoyer: The on-call number is 403-870-8494. If the tech doesn't answer after 30 seconds, Clara should let the customer know that we received their emergency request and dispatch will contact them within 15 minutes.
+Clara Rep: Perfect. And for non-emergencies during the day?
+Ben Penoyer: During the day, just take their name, number, address, and issue. Tell them our team will call back to schedule an appointment. Oh, one constraint: we don't handle commercial high-voltage wiring, so if someone asks for that, tell them we only do residential and light commercial.
+Clara Rep: Understood. We'll get this configured in version 2 of your agent.

@@ -1,0 +1,4 @@
+Clara Rep: Hi, tell me about City HVAC.
+Owner: We fix ACs and heating units. Emergencies are when an AC breaks in summer for elderly folks, or heating in winter. Everything else is standard.
+Clara Rep: We'll have Clara ask for their age if the AC is broken, and if they're elderly, route it to emergency. Otherwise just collect the info.
+Owner: Yeah, sounds good. I don't know the exact routing number right now, I'll get that to you later.

@@ -1,0 +1,27 @@
+{
+    "company_name": "Ben's Electric Solutions",
+    "services_supported": [
+        "lighting fix",
+        "panel upgrades",
+        "emergencies"
+    ],
+    "emergency_definition": [
+        "power outages",
+        "sparking panels"
+    ],
+    "emergency_routing_rules": {
+        "who_to_call": "on-call tech",
+        "order": 1,
+        "fallback": "Take message"
+    },
+    "non_emergency_routing_rules": "Take info for morning callback",
+    "questions_or_unknowns": [
+        "Business hours not specified",
+        "Timezone missing",
+        "Exact transfer number missing"
+    ],
+    "after_hours_flow_summary": "Identify if emergency. If yes, transfer. If not, record info.",
+    "office_hours_flow_summary": "Transfer to office manager",
+    "notes": "Client needs 24/7 dispatching",
+    "account_id": "benselectric"
+}

@@ -1,0 +1,4 @@
+Clara Rep: City HVAC onboarding time! Let's finalize.
+Owner: We are 8am to 6pm Eastern Time, 7 days a week. Keep the elderly AC rule, but the emergency route number is 555-0200. If that fails, route to 555-0201.
+Clara Rep: We will add the 555-0201 fallback. Anything else?
+Owner: Don't schedule anything for Thanksgiving day.

@@ -1,0 +1,5 @@
+Clara Rep: Hi from Clara Answers! How can we help Apex Plumbing automate calls?
+Owner: We handle leaks, clogs, and pipe bursts. Mostly residential plumbing. Out of hours we just forward to voicemail and check it in the morning.
+Clara Rep: We can have the AI agent identify pipe bursts as emergencies and transfer those directly to an on-call plumber instead of voicemail. Non-emergencies like slow drains can still be logged for tomorrow. Does that work?
+Owner: Actually yes, that would be great. Pipe bursts are the main emergency.
+Clara Rep: Perfect, we'll get a preliminary AI set up to capture the caller's info and categorize it.

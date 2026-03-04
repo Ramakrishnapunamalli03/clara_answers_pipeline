@@ -1,0 +1,5 @@
+Clara Rep: Secure Fire Protection onboarding. Let's finish the setup.
+Owner: We operate 24/7 so we don't really have "after hours", but we have different dispatchers for alarms vs leaks. 
+Clara Rep: Okay, so if it's an alarm, what number?
+Owner: 555-0300. If it's a leak, 555-0301. Also, never mention ServiceTrade to the customer, even though we use it.
+Clara Rep: We'll add those constraints to your agent.

@@ -1,0 +1,4 @@
+Clara Rep: Tell me about Secure Fire Protection.
+Owner: We install and inspect commercial fire sprinklers and alarms. Emergencies are activated alarms or leaking sprinklers. 
+Clara Rep: Clara can dispatch those immediately.
+Owner: Yes. Just send them to our central dispatch queue.
